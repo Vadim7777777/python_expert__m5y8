@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    {% include 'banner.html' %}
+    <h1>Ласкаво просимо до мого блогу!</h1>
+
+    <p class="block-intro">
+        Це блог присвячений розробці на Python, веб-технологіям та моїм власним проектам у геймдеві.
+    </p>
+
+    {% if user %}
+    <a href="{{ url_for('about') }}" class="user-card-link">
+        <div class="user-card">
+            <img src="{{ url_for('static', filename='images/' + user['image']) }}" alt={{user["name"] }} 
+                class="avatar-small">
+            <div class="user-info">
+                <h3>{{ user['name'] }}</h3>
+                <p> {{ user['description_short'] }} </p>
+            </div>
+        </div>
+    </a>
+    {% endif %}
+{% endblock %}

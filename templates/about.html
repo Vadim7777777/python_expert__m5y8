@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    <div class="about-container">
+        {% if user %}
+            <h1>{{ user['name'] }}</h1>
+            <img src="{{ url_for('static', filename='images/' + user['image']) }}" alt="{{ user['name'] }}" class="avatar-big">
+            <h3>{{ user['description_short'] }}</h3>
+            <div class="about-description">
+                <p>{{ user['description'] }}</p>
+            </div>
+        {% else %}
+            <p>Інформація про користувача відсутня.</p>
+        {% endif %}
+    </div>
+{% endblock %}
