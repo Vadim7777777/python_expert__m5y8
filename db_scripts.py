@@ -63,10 +63,9 @@ def create_tables():
             )
         """
     )
-
+    
 def clear_tables():
     execute("DELETE FROM posts;")
-    execute("DELETE FROM users;")
     execute("DELETE FROM categories;")
     execute("DELETE FROM sqlite_sequence WHERE name in ('posts', 'categories');")
     
@@ -131,35 +130,6 @@ def show_posts(category_id):
         print("-" * 35)
 
 
-def get_category(category_id):
-    open_db()
-    cursor.execute("SELECT * FROM categories WHERE category_id = ?;", 
-                   (category_id,))
-    category = cursor.fetchone()
-    close_db()
-    return category
-
-
-def get_category_by_name(category_name):
-    open_db()
-    cursor.execute("SELECT * FROM categories WHERE category_name = ?;",
-                   (category_name,))
-    category = cursor.fetchone()
-    close_db()
-    return category
-
-
-def get_post(post_id):
-    open_db()
-    cursor.execute("SELECT * FROM posts WHERE post_id = ?;",
-                   (post_id,))
-    post = cursor.fetchone()
-    close_db()
-    return post
-
-
-
-
 if __name__ == "__main__":
     create_tables()
     clear_tables()
@@ -167,7 +137,7 @@ if __name__ == "__main__":
     add_category("Новини")
     add_category("Технології")
     add_category("Спорт")
-
+    
     add_user("Олександр", image="avatar.png", login="admin", password="123",
             description_short="Python розробник і блогер-початківець",
             description="Привіт! Я вивчаю Python та Flask, створюю свій перший повноцінний блог."
@@ -175,13 +145,10 @@ if __name__ == "__main__":
     
     add_post(1, "Сьогодні стартувала розробка нашого нового блогу!")
     add_post(2, "Вийшла нова версії Python.")
+    add_post(2, "Вийшла нова версія Python.")
     add_post(3, "Команда здобула яскраву перемогу у фіналі.")
     
     categories = get_categories()
     for cat in categories:
         print(f"\n=== Категорія: {cat['category_name']} (ID: {cat['category_id']}) ===")
         show_posts(cat['category_id'])
-        
-    print("Категорія 1:", dict(get_category(1)))
-    print("Категорія Новини:", dict(get_category_by_name("Новини")))
-    print("Пост 1:", dict(get_post(1)))

@@ -11,7 +11,7 @@
     {% if user %}
     <a href="{{ url_for('about') }}" class="user-card-link">
         <div class="user-card">
-            <img src="{{ url_for('static', filename='images/' + user['image']) }}" alt={{user["name"] }} 
+            <img src="{{ url_for('static', filename='images/' + user['image']) }}" alt={{user['name'] }} 
                 class="avatar-small">
             <div class="user-info">
                 <h3>{{ user['name'] }}</h3>
