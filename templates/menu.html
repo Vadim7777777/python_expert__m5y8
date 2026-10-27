@@ -1,9 +1,14 @@
-<nav class="main-menu">
-
-    <a href="{{ url_for('index') }}">Головна</a>
-    <a href="{{ url_for('about') }}">Про мене</a>
-    <a href="#">Gamedev</a>
-    <a href="#">Web</a>
-    <a href="#">Особисте</a>
-
+<nav class="navbar navbar-expand">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">💻 Блог</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="{{ url_for('index') }}">Головна</a>
+            <a class="nav-link" href="{{ url_for('about') }}">Про мене</a>
+            <a class="nav-link" href="{{ url_for('post_category', category_name='Новини') }}">Новини</a>
+            <a class="nav-link" href="{{ url_for('post_category',
+            category_name='Технології') }}">Технології</a>
+            <a class="nav-link" href="{{ url_for('post_category',
+            category_name='Спорт') }}">Спорт</a>
+        </div>
+    </div>
 </nav>
