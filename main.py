@@ -32,7 +32,8 @@ def post_view(post_id):
     post = get_post(post_id)
     if not post:
         abort(404)
-    return post['text']
+    return render_template("post_view.html",
+                           post=post)
 
 if __name__ == "__main__":
     app.run(debug=True)
