@@ -4,5 +4,6 @@
 
     {% for post in posts %}
         <p>{{ post['text'] }}</p>
+        <small>{{ post['datetime'] }}</small>
     {% endfor %}
 {% endblock %}
