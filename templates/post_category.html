@@ -3,7 +3,7 @@
     <h2>{{ category['category_name'] }}</h2>
 
     {% for post in posts %}
-        <p>{{ post['text'] }}</p>
+        <p>{{ post['text'] | truncate(100) }}</p>
         <small>{{ post['datetime'] }}</small>
     {% endfor %}
 {% endblock %}
