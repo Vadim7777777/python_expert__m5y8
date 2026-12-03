@@ -140,6 +140,17 @@ def get_category_by_name(category_name):
     return category
 
 
+def get_post(post_id):
+    open_db()
+    cursor.execute("SELECT * FROM posts WHERE post_id = ?;",
+                   (post_id,))
+    post = cursor.fetchone()
+    close_db()
+    return post
+
+
+
+
 if __name__ == "__main__":
     create_tables()
     clear_tables()
