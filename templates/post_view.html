@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block body %}
 
-    <a href="{{ url_for('post_category', category_name=category['category_name']) }}">Назад</a>
+    <a href="{{ url_for('post_category', category_name=category['category_name']) }}" class="btn btn-secondary mb-3">Назад</a>
 
     <div class="card">
         <div class="card-body">
