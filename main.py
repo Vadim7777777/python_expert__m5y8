@@ -22,7 +22,8 @@ def post_category(category_name):
     if not category:
         abort(404)
         
-    return category['category_name']
+    return render_template("post_category.html",
+                           category=category)
 
 if __name__ == "__main__":
     app.run(debug=True)
