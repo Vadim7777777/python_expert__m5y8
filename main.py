@@ -30,6 +30,8 @@ def post_category(category_name):
 @app.route("/post/view/<int:post_id>")
 def post_view(post_id):
     post = get_post(post_id)
+    if not post:
+        abort(404)
     return post['text']
 
 if __name__ == "__main__":
