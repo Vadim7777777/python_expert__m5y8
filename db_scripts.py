@@ -138,7 +138,7 @@ if __name__ == "__main__":
     add_category("Новини")
     add_category("Технології")
     add_category("Спорт")
-    
+
     add_user("Олександр", image="avatar.png", login="admin", password="123",
             description_short="Python розробник і блогер-початківець",
             description="Привіт! Я вивчаю Python та Flask, створюю свій перший повноцінний блог."
@@ -146,7 +146,6 @@ if __name__ == "__main__":
     
     add_post(1, "Сьогодні стартувала розробка нашого нового блогу!")
     add_post(2, "Вийшла нова версії Python.")
-    add_post(2, "Вийшла нова версія Python.")
     add_post(3, "Команда здобула яскраву перемогу у фіналі.")
     
     categories = get_categories()
