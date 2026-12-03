@@ -63,9 +63,10 @@ def create_tables():
             )
         """
     )
-    
+
 def clear_tables():
     execute("DELETE FROM posts;")
+    execute("DELETE FROM users;")
     execute("DELETE FROM categories;")
     execute("DELETE FROM sqlite_sequence WHERE name in ('posts', 'categories');")
     
