@@ -7,7 +7,7 @@
             <div class="card-body">
                 <p>{{ post['text'] | truncate(100) }}</p>
                 <small>{{ post['datetime'] }}</small>
-                <a href="{{ url_for('post_view', post_id=post['post_id']) }}">Читати далі</a>
+                <a href="{{ url_for('post_view', post_id=post['post_id']) }}" class="btn btn-primary">Читати далі</a>
             </div>
         </div>
     {% endfor %}
