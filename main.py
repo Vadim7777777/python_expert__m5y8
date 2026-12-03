@@ -1,6 +1,6 @@
 from flask import Flask, render_template, abort
 import settings
-from db_scripts import get_user, get_category_by_name
+from db_scripts import get_user, get_category_by_name, get_posts
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = settings.SECRET_KEY
@@ -22,8 +22,9 @@ def post_category(category_name):
     if not category:
         abort(404)
         
+    posts = get_posts(category['category_id'])
     return render_template("post_category.html",
-                           category=category)
+                           category=category, posts=posts)
 
 if __name__ == "__main__":
     app.run(debug=True)
