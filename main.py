@@ -1,6 +1,6 @@
 from flask import Flask, render_template
 import settings
-from db_scripts import get_user
+from db_scripts import get_user, get_category_by_name
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = settings.SECRET_KEY
@@ -15,6 +15,11 @@ def index():
 def about():
     user = get_user()
     return render_template("about.html", user=user)
+
+@app.route("/post/category/<category_name>")
+def post_category(category_name):
+    category = get_category_by_name(category_name)
+    return category['category_name']
 
 if __name__ == "__main__":
     app.run(debug=True)
