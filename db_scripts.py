@@ -174,3 +174,4 @@ if __name__ == "__main__":
         show_posts(cat['category_id'])
         
     print("Категорія Новини:", dict(get_category_by_name("Новини")))
+    print("Пост 1:", dict(get_post(1)))
