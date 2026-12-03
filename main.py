@@ -1,6 +1,6 @@
 from flask import Flask, render_template, abort
 import settings
-from db_scripts import get_user, get_category_by_name, get_posts
+from db_scripts import get_user, get_category_by_name, get_posts, get_post
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = settings.SECRET_KEY
@@ -25,6 +25,12 @@ def post_category(category_name):
     posts = get_posts(category['category_id'])
     return render_template("post_category.html",
                            category=category, posts=posts)
+
+
+@app.route("/post/view/<int:post_id>")
+def post_view(post_id):
+    post = get_post(post_id)
+    return post['text']
 
 if __name__ == "__main__":
     app.run(debug=True)
