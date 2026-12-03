@@ -3,7 +3,8 @@
     <a href="{{ url_for('index') }}">Головна</a>
     <a href="{{ url_for('about') }}">Про мене</a>
     <a href="{{ url_for('post_category', category_name='Новини') }}">Новини</a>
-    <a href="#">Web</a>
+    <a href="{{ url_for('post_category',
+    category_name='Технології') }}">Технології</a>
     <a href="#">Особисте</a>
 
 </nav>
