@@ -3,8 +3,12 @@
 
     <a href="{{ url_for('post_category', category_name=category['category_name']) }}">Назад</a>
 
-    <h3>{{ category['category_name'] }}</h3>
-    <p>{{ post['text'] }}</p>
-    <small>{{ post['datetime'] }}</small>
+    <div class="card">
+        <div class="card-body">
+            <h3>{{ category['category_name'] }}</h3>
+            <p>{{ post['text'] }}</p>
+            <small>{{ post['datetime'] }}</small>
+        </div>
+    </div>
 
 {% endblock %}
