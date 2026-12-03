@@ -182,5 +182,6 @@ if __name__ == "__main__":
         print(f"\n=== Категорія: {cat['category_name']} (ID: {cat['category_id']}) ===")
         show_posts(cat['category_id'])
         
+    print("Категорія 1:", dict(get_category(1)))
     print("Категорія Новини:", dict(get_category_by_name("Новини")))
     print("Пост 1:", dict(get_post(1)))
