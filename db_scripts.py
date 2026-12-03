@@ -131,6 +131,15 @@ def show_posts(category_id):
         print("-" * 35)
 
 
+def get_category_by_name(category_name):
+    open_db()
+    cursor.execute("SELECT * FROM categories WHERE category_name = ?;",
+                   (category_name,))
+    category = cursor.fetchone()
+    close_db()
+    return category
+
+
 if __name__ == "__main__":
     create_tables()
     clear_tables()
