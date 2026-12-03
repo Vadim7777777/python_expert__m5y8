@@ -5,5 +5,6 @@
     {% for post in posts %}
         <p>{{ post['text'] | truncate(100) }}</p>
         <small>{{ post['datetime'] }}</small>
+        <a href="{{ url_for('post_view', post_id=post['post_id']) }}">Читати далі</a>
     {% endfor %}
 {% endblock %}
