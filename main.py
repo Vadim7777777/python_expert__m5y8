@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, abort
 import settings
 from db_scripts import get_user, get_category_by_name
 
@@ -19,6 +19,9 @@ def about():
 @app.route("/post/category/<category_name>")
 def post_category(category_name):
     category = get_category_by_name(category_name)
+    if not category:
+        abort(404)
+        
     return category['category_name']
 
 if __name__ == "__main__":
